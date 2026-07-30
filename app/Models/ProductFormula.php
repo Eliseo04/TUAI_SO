@@ -12,4 +12,14 @@ class ProductFormula extends Model
     protected $table = 'product_formulas';
     protected $primaryKey = 'formula_id';
     protected $guarded = [];
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class, 'product_id', 'product_id');
+    }
+
+    public function ingredient()
+    {
+        return $this->belongsTo(Ingredient::class, 'ingredient_id', 'ingredient_id');
+    }
 }

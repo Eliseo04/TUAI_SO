@@ -11,4 +11,14 @@ class DailyStock extends Model
 
     protected $table = 'daily_stock';
     protected $guarded = [];
+
+    public function ingredient()
+    {
+        return $this->belongsTo(Ingredient::class, 'ingredient_id', 'ingredient_id');
+    }
+
+    public function outlet()
+    {
+        return $this->belongsTo(Outlet::class, 'outlet_id', 'outlet_id');
+    }
 }

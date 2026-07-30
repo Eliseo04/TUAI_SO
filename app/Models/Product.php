@@ -12,4 +12,9 @@ class Product extends Model
     protected $table = 'products';
     protected $primaryKey = 'product_id';
     protected $guarded = [];
+
+    public function formulas()
+    {
+        return $this->hasMany(ProductFormula::class, 'product_id', 'product_id');
+    }
 }
