@@ -1,5 +1,5 @@
 @extends('Layout.Index')
-@section('title', 'Barang Masuk')
+@section('title', 'Stock Opname')
 @section('content')
 {{-- BODY --}}
 @endsection

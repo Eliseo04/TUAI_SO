@@ -15,18 +15,18 @@
     {{-- Navigasi utama --}}
     <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
 
-        @php
-            $menuUtama = [
-                ['route' => 'Dashboard',      'label' => 'Dashboard'],
-                ['route' => 'BarangMasuk',    'label' => 'Barang Masuk'],
-                ['route' => 'InputPenjualan', 'label' => 'Input Stock Opname'],
-            ];
+       @php
+    $menuUtama = [
+        ['route' => 'Dashboard',      'label' => 'Dashboard'],
+        ['route' => 'BarangMasuk',    'label' => 'Stock Opname'],
+        ['route' => 'InputPenjualan', 'label' => 'Penjualan Harian'],
+    ];
 
-            $menuMaster = [
-                ['route' => 'Ingridients',   'label' => 'Bahan Baku'],
-                ['route' => 'ProdukFormula', 'label' => 'Resep Produk'],
-            ];
-        @endphp
+    $menuMaster = [
+        ['route' => 'Ingridients',   'label' => 'Bahan Baku'],
+        ['route' => 'ProdukFormula', 'label' => 'Resep Produk'],
+    ];
+@endphp
 
         @foreach ($menuUtama as $item)
             @php $active = request()->routeIs($item['route']); @endphp
