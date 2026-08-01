@@ -1,5 +1,12 @@
 <?php
 
+
+use App\Http\Controllers\Main\BarangMasukController;
+use App\Http\Controllers\Main\DashboardController;
+use App\Http\Controllers\Main\InputPenjualanController;
+
+use App\Http\Controllers\Master\IngridientsController;
+use App\Http\Controllers\Master\ProdukFormulaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,5 +21,14 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('Main.Dashboard');
 });
+
+// MAIN
+Route::get('/Dashboard', [DashboardController::class, 'Index'])->name('Dashboard');
+Route::get('/BarangMasuk', [BarangMasukController::class, 'Index'])->name('BarangMasuk');
+Route::get('/InputPenjualan', [InputPenjualanController::class, 'Index'])->name('InputPenjualan');
+
+// MASTER
+Route::get('/Ingridients', [IngridientsController::class, 'Index'])->name('Ingridients');
+Route::get('/ProdukFormula', [ProdukFormulaController::class, 'Index'])->name('ProdukFormula');
