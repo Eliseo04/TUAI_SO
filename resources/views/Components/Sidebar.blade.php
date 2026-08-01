@@ -18,8 +18,8 @@
         @php
             $menuUtama = [
                 ['route' => 'Dashboard',      'label' => 'Dashboard'],
-                ['route' => 'BarangMasuk',    'label' => 'Input SO'],
-                ['route' => 'InputPenjualan', 'label' => 'Input Penjualan Harian'],
+                ['route' => 'BarangMasuk',    'label' => 'Barang Masuk'],
+                ['route' => 'InputPenjualan', 'label' => 'Input Stock Opname'],
             ];
 
             $menuMaster = [

@@ -13,7 +13,7 @@
             </svg>
         </button>
 
-        <h1 class="text-lg font-semibold text-slate-800">{{ $title ?? 'Dashboard' }}</h1>
+       <h1 class="text-lg font-semibold text-slate-800">@yield('title', 'Dashboard')</h1>
     </div>
 
     <div class="flex items-center gap-4">
