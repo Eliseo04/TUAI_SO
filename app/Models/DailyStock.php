@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class DailyStock extends Model
 {
+    protected $table = 'daily_stock';
+    
     protected $fillable = [
         'outlet_id', 'ingredient_id', 'tanggal',
         'stok_awal', 'stok_masuk', 'barang_masuk_dari',
@@ -37,5 +39,23 @@ class DailyStock extends Model
             return $this->stok_awal + $this->stok_masuk;
         }
         return $this->stok_awal ?? $this->stok_masuk;
+    }
+
+    // Barang Terbuang = Stok Akhir - (Stok Awal + Masuk) + Barang Terpakai
+    // (lihat Bagian 5.3 dokumen spesifikasi). Cuma dihitung kalau Stok
+    // Akhir sudah diisi — sebelum itu, tetap null ("Menunggu").
+    // Dipanggil dari BarangMasukController (pas Stok Akhir disimpan) DAN
+    // dari InputPenjualanController (pas Barang Terpakai berubah), jadi
+    // hasilnya selalu konsisten nggak peduli mana yang diinput duluan.
+    public function refreshBarangTerbuang(): void
+    {
+        if ($this->stok_akhir === null) {
+            $this->barang_terbuang = null;
+        } else {
+            $awalMasuk = $this->stok_awal_masuk ?? 0;
+            $terpakai = $this->barang_terpakai ?? 0;
+            $this->barang_terbuang = $this->stok_akhir - $awalMasuk + $terpakai;
+        }
+        $this->save();
     }
 }

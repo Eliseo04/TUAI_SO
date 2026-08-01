@@ -16,4 +16,10 @@ class Controller extends BaseController
     {
         return \App\Models\Outlet::firstOrFail();
     }
+    // Belum ada sistem login — untuk sekarang pakai user auditor pertama
+    // sebagai "yang sedang login". Ganti begitu ada Auth beneran.
+    protected function currentUser()
+    {
+        return \App\Models\User::where('role', 'auditor')->firstOrFail();
+    }
 }

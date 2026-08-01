@@ -27,6 +27,7 @@ Route::get('/', function () {
 // MAIN
 Route::get('/Dashboard', [DashboardController::class, 'Index'])->name('Dashboard');
 Route::get('/BarangMasuk', [BarangMasukController::class, 'Index'])->name('BarangMasuk');
+Route::post('/BarangMasuk', [BarangMasukController::class, 'store']);
 Route::get('/InputPenjualan', [InputPenjualanController::class, 'Index'])->name('InputPenjualan');
 
 // MASTER
