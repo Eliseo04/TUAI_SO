@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $fillable = ['nama_produk'];
+    protected $fillable = ['nama_produk', 'kategori'];
 
     public function formulas()
     {

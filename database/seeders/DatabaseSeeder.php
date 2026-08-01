@@ -14,8 +14,6 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // ---------- Users ----------
-        // Belum ada halaman login/auth — user ini dipakai sebagai
-        // "current user" sementara (lihat catatan di controller nanti).
         $tole = User::firstOrCreate(
             ['email' => 'tole@tuaijaya.test'],
             ['name' => 'Tole', 'password' => bcrypt('password'), 'role' => 'auditor']
@@ -50,27 +48,28 @@ class DatabaseSeeder extends Seeder
         }
 
         // ---------- Products + Formula ----------
-        // Cappuccino & Es Teh Manis sengaja BELUM punya resep — demonstrasi
-        // aturan spesifikasi: Barang Terpakai = 0 selama belum ada formula.
         $produkDenganResep = [
-            'Kopi Susu Gula Aren' => [
+            'Kopi Susu Gula Aren' => ['kategori' => 'Kopi', 'resep' => [
                 ['Biji Kopi Arabika', 18],
                 ['Susu UHT Full Cream', 150],
                 ['Gula Aren Cair', 20],
-            ],
-            'Americano' => [
+            ]],
+            'Americano' => ['kategori' => 'Kopi', 'resep' => [
                 ['Biji Kopi Arabika', 18],
-            ],
-            'Matcha Latte' => [
+            ]],
+            'Matcha Latte' => ['kategori' => 'Teh', 'resep' => [
                 ['Bubuk Matcha', 12],
                 ['Susu UHT Full Cream', 180],
-            ],
+            ]],
         ];
 
-        foreach ($produkDenganResep as $namaProduk => $resep) {
-            $product = Product::firstOrCreate(['nama_produk' => $namaProduk]);
+        foreach ($produkDenganResep as $namaProduk => $info) {
+            $product = Product::firstOrCreate(
+                ['nama_produk' => $namaProduk],
+                ['kategori' => $info['kategori']]
+            );
 
-            foreach ($resep as [$namaIngredient, $takaran]) {
+            foreach ($info['resep'] as [$namaIngredient, $takaran]) {
                 ProductFormula::firstOrCreate([
                     'product_id' => $product->id,
                     'ingredient_id' => $ingredientIds[$namaIngredient],
@@ -80,8 +79,9 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        foreach (['Cappuccino', 'Es Teh Manis'] as $namaProduk) {
-            Product::firstOrCreate(['nama_produk' => $namaProduk]);
-        }
+        // Sengaja BELUM punya resep — demonstrasi aturan spesifikasi:
+        // Barang Terpakai = 0 selama belum ada formula.
+        Product::firstOrCreate(['nama_produk' => 'Cappuccino'], ['kategori' => 'Kopi']);
+        Product::firstOrCreate(['nama_produk' => 'Es Teh Manis'], ['kategori' => 'Teh']);
     }
 }
