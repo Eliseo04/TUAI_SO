@@ -4,7 +4,7 @@
 {{-- BODY --}}
  @php
         // DUMMY DATA — nanti diganti dari ProdukFormulaController@Index
-        $daftarBahanBaku = [
+        $daftarBahanBaku = $daftarBahanBaku ?? [
             ['id' => 1, 'nama' => 'Biji Kopi Arabika', 'satuan' => 'gram'],
             ['id' => 2, 'nama' => 'Susu UHT Full Cream', 'satuan' => 'ml'],
             ['id' => 3, 'nama' => 'Gula Aren Cair', 'satuan' => 'ml'],
@@ -12,7 +12,7 @@
             ['id' => 5, 'nama' => 'Bubuk Matcha', 'satuan' => 'gram'],
         ];
 
-        $produk = [
+        $produk = $produk ?? [
             [
                 'id' => 1,
                 'nama' => 'Kopi Susu Gula Aren',

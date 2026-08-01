@@ -4,7 +4,7 @@
 {{-- BODY --}}
 @php
         // DUMMY DATA — nanti diganti dari InputPenjualanController@Index
-        $produk = [
+        $produk = $produk ?? [
             ['id' => 1, 'nama' => 'Kopi Susu Gula Aren', 'kategori' => 'Kopi', 'qty_terjual' => 45],
             ['id' => 2, 'nama' => 'Americano',            'kategori' => 'Kopi', 'qty_terjual' => 20],
             ['id' => 3, 'nama' => 'Cappuccino',           'kategori' => 'Kopi', 'qty_terjual' => 15],

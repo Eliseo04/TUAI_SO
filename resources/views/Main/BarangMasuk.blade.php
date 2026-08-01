@@ -5,7 +5,7 @@
  @php
         // DUMMY DATA — nanti diganti dari BarangMasukController@Index
         // Struktur ini merepresentasikan join outlet_ingredients + ingredients + daily_stock
-        $bahanBaku = [
+        $bahanBaku = $bahanBaku ?? [
             [
                 'id' => 1,
                 'nama' => 'Biji Kopi Arabika',

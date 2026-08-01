@@ -4,7 +4,7 @@
 {{-- BODY --}}
   @php
         // DUMMY DATA — nanti diganti dari IngridientsController@Index
-        $bahanBaku = [
+        $bahanBaku = $bahanBaku ?? [
             ['id' => 1, 'nama' => 'Biji Kopi Arabika',      'satuan' => 'gram', 'stok_minimal' => 500],
             ['id' => 2, 'nama' => 'Susu UHT Full Cream',    'satuan' => 'ml',   'stok_minimal' => 3000],
             ['id' => 3, 'nama' => 'Gula Aren Cair',         'satuan' => 'ml',   'stok_minimal' => 1000],
