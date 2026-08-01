@@ -1,33 +1,19 @@
-{{-- contoh isi layout --}}
-
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    {{-- @include('Components.Head') --}}
-</head>
-<body>
+@include('Components.Head')
+<body class="bg-slate-50 antialiased">
 
-    {{-- LOADER --}}
-    {{-- @include('Components.Preloader') --}}
+    @include('Components.Sidebar')
+    @include('Components.Header')
 
-    <div id="main-wrapper">
-
-        {{-- HEADER --}}
-        @include('Components.Header')
-
-        {{-- SIDEBAR --}}
-        @include('Components.Sidebar')
-
-        {{-- MAIN CONTENT --}}
-        <main class="content-body">
+    <main id="main-wrapper">
+        <div class="content-body">
             @yield('content')
-        </main>
-        
+        </div>
+
         @include('Components.Footer')
+    </main>
 
-    </div>
-     @include('Components.Scripts')
-
+    @include('Components.Scripts')
 </body>
-</html>
+</html> 
