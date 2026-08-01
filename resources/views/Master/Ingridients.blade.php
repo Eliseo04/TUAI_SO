@@ -13,7 +13,7 @@
         ];
     @endphp
 
-    <div x-data="{ modalOpen: false, editing: null }">
+    <div x-data="{ modalOpen: {{ $errors->any() ? 'true' : 'false' }}, editing: null }">
 
         {{-- Tombol tambah --}}
         <div class="flex justify-between items-center mb-4">
