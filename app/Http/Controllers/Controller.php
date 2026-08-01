@@ -9,4 +9,11 @@ use Illuminate\Routing\Controller as BaseController;
 class Controller extends BaseController
 {
     use AuthorizesRequests, ValidatesRequests;
+    // Outlet aktif — untuk sekarang cuma ada 1 outlet, jadi ambil yang
+    // pertama. Kalau nanti Tuai Jaya buka cabang, ini yang perlu diubah
+    // jadi outlet yang dipilih user (session/route param).
+    protected function outlet()
+    {
+        return \App\Models\Outlet::firstOrFail();
+    }
 }

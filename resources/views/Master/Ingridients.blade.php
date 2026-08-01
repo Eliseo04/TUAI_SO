@@ -3,7 +3,7 @@
 @section('content')
 {{-- BODY --}}
   @php
-        // DUMMY DATA — nanti diganti dari IngridientsController@Index
+        // Fallback dummy — dipakai kalau controller belum mengirim $bahanBaku
         $bahanBaku = $bahanBaku ?? [
             ['id' => 1, 'nama' => 'Biji Kopi Arabika',      'satuan' => 'gram', 'stok_minimal' => 500],
             ['id' => 2, 'nama' => 'Susu UHT Full Cream',    'satuan' => 'ml',   'stok_minimal' => 3000],
@@ -50,12 +50,14 @@
                                 >
                                     Edit
                                 </button>
-                                <button
-                                    onclick="return confirm('Hapus {{ $item['nama'] }}? Ini akan menghapus resep produk yang memakainya.')"
-                                    class="text-red-500 hover:text-red-600 font-medium text-xs"
-                                >
-                                    Hapus
-                                </button>
+                                <form method="POST" action="/Ingridients/{{ $item['id'] }}" class="inline"
+                                      onsubmit="return confirm('Hapus {{ $item['nama'] }}? Ini akan menghapus resep produk yang memakainya.')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-red-500 hover:text-red-600 font-medium text-xs">
+                                        Hapus
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     @endforeach

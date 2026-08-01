@@ -31,4 +31,7 @@ Route::get('/InputPenjualan', [InputPenjualanController::class, 'Index'])->name(
 
 // MASTER
 Route::get('/Ingridients', [IngridientsController::class, 'Index'])->name('Ingridients');
+Route::post('/Ingridients', [IngridientsController::class, 'store']);
+Route::put('/Ingridients/{ingredient}', [IngridientsController::class, 'update']);
+Route::delete('/Ingridients/{ingredient}', [IngridientsController::class, 'destroy']);
 Route::get('/ProdukFormula', [ProdukFormulaController::class, 'Index'])->name('ProdukFormula');
