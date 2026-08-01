@@ -40,7 +40,7 @@
         ];
     @endphp
 
-    <div x-data="{ modalOpen: false }">
+    <div x-data="{ modalOpen: {{ $errors->any() ? 'true' : 'false' }} }">
 
         <div class="flex justify-between items-center mb-4">
             <p class="text-sm text-slate-500">{{ count($produk) }} produk terdaftar (resep global, dipakai semua outlet)</p>
@@ -59,13 +59,15 @@
                     <div class="flex items-start justify-between mb-3">
                         <h3 class="font-semibold text-slate-800">{{ $item['nama'] }}</h3>
                         <div class="flex gap-2">
-                            <button class="text-amber-600 hover:text-amber-700 text-xs font-medium">Edit</button>
-                            <button
-                                onclick="return confirm('Hapus resep {{ $item['nama'] }}?')"
-                                class="text-red-500 hover:text-red-600 text-xs font-medium"
-                            >
-                                Hapus
-                            </button>
+                            <button class="text-amber-600 hover:text-amber-700 text-xs font-medium opacity-40 cursor-not-allowed" disabled title="Fitur edit resep menyusul">Edit</button>
+                            <form method="POST" action="/ProdukFormula/{{ $item['id'] }}" class="inline"
+                                  onsubmit="return confirm('Hapus resep {{ $item['nama'] }}?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-500 hover:text-red-600 text-xs font-medium">
+                                    Hapus
+                                </button>
+                            </form>
                         </div>
                     </div>
 

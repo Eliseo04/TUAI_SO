@@ -35,3 +35,5 @@ Route::post('/Ingridients', [IngridientsController::class, 'store']);
 Route::put('/Ingridients/{ingredient}', [IngridientsController::class, 'update']);
 Route::delete('/Ingridients/{ingredient}', [IngridientsController::class, 'destroy']);
 Route::get('/ProdukFormula', [ProdukFormulaController::class, 'Index'])->name('ProdukFormula');
+Route::post('/ProdukFormula', [ProdukFormulaController::class, 'store']);
+Route::delete('/ProdukFormula/{product}', [ProdukFormulaController::class, 'destroy']);
